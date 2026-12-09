@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+
+const description =
+  "Books Over Bullets is an education and community organization for reading, cultural awareness, and pride in place of violence.";
+---
+
+<Base title="Who we are" description={description} path="/about/">
+  <PageHead
+    kicker="About"
+    title="Who we are"
+    lede="Books Over Bullets is an education and community organization. We bring people together around reading, cultural awareness, and pride, so that study and care are how a community answers a hard day."
+  />
+  <div class="wrap block prose">
+    <h2>Our purpose</h2>
+    <p>
+      We believe a mind that has been taught is a form of protection, and that a room full of people who will stay is another. The organization exists to make those protections ordinary: shared books, regular gatherings, and lessons that take culture seriously.
+    </p>
+    <p>
+      The name says what we choose. Where violence is offered as the only serious response, we practice a different one. We read. We talk. We keep showing up.
+    </p>
+    <h2>How we work</h2>
+    <p>
+      Programs are the standing habits: shared reading, community rooms, cultural study, and time with families and schools. Projects are the efforts a person can resource, from a shelf of books to a public conversation. Notes are how we explain the standards we hold ourselves to.
+    </p>
+    <p>
+      We would rather describe the work clearly than decorate it. If you want to help, you can <a href="/get-involved/">give time</a>, <a href="/donate/">give</a>, or <a href="/contact/">write to us</a>.
+    </p>
+    <h2>Pride and culture</h2>
+    <p>
+      Pride, for us, is the decision to carry your name and your people at full height, with room left beside you. Culture is part of the curriculum: history, language, and art read with the same care as any other text. Two notes say more: <a href="/notes/pride-that-makes-room/">Pride that makes room</a> and <a href="/notes/culture-belongs-in-the-lesson/">Culture belongs in the lesson</a>.
+    </p>
+  </div>
+</Base>

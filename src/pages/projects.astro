@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+
+const description =
+  "Support a Books Over Bullets project: books, a study circle, a public conversation, or a cultural program.";
+
+const projects = [
+  {
+    title: "A shelf of books",
+    fund: "books",
+    text: "Books people can pick up without a fee or a performance, and the simple means of keeping them in a room.",
+  },
+  {
+    title: "A study circle",
+    fund: "rooms",
+    text: "A repeating meeting with a text and a host, supplied so the circle can open and close with care.",
+  },
+  {
+    title: "A public conversation",
+    fund: "rooms",
+    text: "A planned gathering on a question the community is already living with, including the hospitality that lets people stay.",
+  },
+  {
+    title: "A cultural program",
+    fund: "culture",
+    text: "A series, a workshop, or a lesson in which history, language, or art is the curriculum.",
+  },
+];
+---
+
+<Base title="Projects" description={description} path="/projects/">
+  <PageHead
+    kicker="Projects"
+    title="Projects"
+    lede="These are efforts you can resource. Each one names what a gift is for. You can also give without choosing, and we will direct it where the work is short."
+  />
+  <div class="wrap block">
+    <div class="stack-list">
+      {
+        projects.map((project) => (
+          <article>
+            <h2>{project.title}</h2>
+            <p class="measure">{project.text}</p>
+            <p>
+              <a class="button button-line" href={`/donate/?fund=${project.fund}`}>
+                Support this project
+              </a>
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</Base>

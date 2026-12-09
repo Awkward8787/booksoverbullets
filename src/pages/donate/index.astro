@@ -1,0 +1,81 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import { FUNDS, PRESET_AMOUNTS } from "../../lib/selection.js";
+
+const description = "Give to Books Over Bullets for books, gatherings, cultural programs, or wherever the work needs support.";
+---
+
+<Base title="Give" description={description} path="/donate/">
+  <PageHead
+    kicker="Give"
+    title="Give"
+    lede="Your gift supports books, rooms for gathering, and cultural programs. Choose a designation and an amount, then continue."
+  />
+  <div class="wrap block">
+    <form id="gift-form" action="/donate/summary/" method="get">
+      <fieldset>
+        <legend>Designation</legend>
+        <div class="fund-list">
+          {
+            FUNDS.map((fund, index) => (
+              <label class="choice choice-block">
+                <input type="radio" name="fund" value={fund.id} required={index === 0} />
+                <span>
+                  <span class="choice-title">{fund.label}</span>
+                  <span class="choice-copy">{fund.text}</span>
+                </span>
+                <span class="choice-state" aria-hidden="true"></span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Amount</legend>
+        <p class="measure">Choose a suggested amount, or name your own in whole dollars.</p>
+        <div class="amounts">
+          {
+            PRESET_AMOUNTS.map((amount, index) => (
+              <label class="choice choice-amount">
+                <input type="radio" name="amount" value={String(amount)} required={index === 0} />
+                <span class="choice-title">${amount}</span>
+                <span class="choice-state" aria-hidden="true"></span>
+              </label>
+            ))
+          }
+          <label class="choice choice-amount choice-wide">
+            <input type="radio" name="amount" value="other" />
+            <span class="choice-title">Other amount</span>
+            <span class="choice-state" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div class="stack-field amount-custom">
+          <label for="custom-amount">Whole dollars, if you chose Other amount</label>
+          <input id="custom-amount" name="custom" type="number" inputmode="numeric" min="1" max="1000000" step="1" />
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button class="button button-solid" type="submit">Donate</button>
+      </div>
+    </form>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector("#gift-form");
+  if (form instanceof HTMLFormElement) {
+    const fund = new URLSearchParams(location.search).get("fund");
+    if (fund) {
+      const match = form.querySelector(`input[name="fund"][value="${CSS.escape(fund)}"]`);
+      if (match instanceof HTMLInputElement) match.checked = true;
+    }
+    const other = form.querySelector('input[name="amount"][value="other"]');
+    const custom = form.querySelector('input[name="custom"]');
+    const sync = () => {
+      if (custom instanceof HTMLInputElement && other instanceof HTMLInputElement) custom.required = other.checked;
+    };
+    form.querySelectorAll('input[name="amount"]').forEach((input) => input.addEventListener("change", sync));
+    sync();
+  }
+</script>

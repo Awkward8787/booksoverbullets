@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+
+const description = "That page could not be found on Books Over Bullets.";
+---
+
+<Base title="Page not found" description={description} path="/404.html">
+  <PageHead
+    kicker="Missing"
+    title="We could not find that page"
+    lede="The address does not match anything we publish. These links will take you back."
+  />
+  <div class="wrap block actions">
+    <a class="button button-solid" href="/">Home</a>
+    <a class="button button-line" href="/programs/">Programs</a>
+    <a class="button button-line" href="/contact/">Contact</a>
+  </div>
+</Base>

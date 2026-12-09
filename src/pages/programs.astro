@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+
+const description =
+  "Programs at Books Over Bullets: shared reading, community rooms, cultural study, and partnerships with families and schools.";
+---
+
+<Base title="Programs" description={description} path="/programs/">
+  <PageHead
+    kicker="Programs"
+    title="Programs"
+    lede="Our programs are the regular ways people take part. Each one has a simple shape: people, a text or a purpose, and enough time to do the thing properly."
+  />
+  <div class="wrap block">
+    <div class="stack-list">
+      <article>
+        <h2>Shared reading</h2>
+        <p class="measure"><strong>Who it is for.</strong> Students and adults who want to read with other people.</p>
+        <p class="measure"><strong>What happens.</strong> A table, a shared text, and a person responsible for the room. The group follows an argument, disagrees with it, and leaves with the book still in reach.</p>
+        <p class="measure"><strong>How to help.</strong> Become a <a href="/get-involved/">reading partner</a>, or <a href="/donate/?fund=books">give toward books</a>.</p>
+      </article>
+      <article>
+        <h2>Community rooms</h2>
+        <p class="measure"><strong>Who it is for.</strong> Neighbors who need a standing place to gather.</p>
+        <p class="measure"><strong>What happens.</strong> A start time, a welcome, a subject, and adults who remain until the end. The room is for study, conversation, and planning.</p>
+        <p class="measure"><strong>How to help.</strong> Serve as a <a href="/get-involved/">room steward</a>, or <a href="/donate/?fund=rooms">support gatherings</a>.</p>
+      </article>
+      <article>
+        <h2>Cultural study</h2>
+        <p class="measure"><strong>Who it is for.</strong> Anyone ready to treat history, language, and art as the lesson.</p>
+        <p class="measure"><strong>What happens.</strong> Participants study the cultures they come from and the cultures beside them. Listening is part of the work. So is the discipline of a real question.</p>
+        <p class="measure"><strong>How to help.</strong> Offer a text or a tradition as a <a href="/get-involved/">cultural contributor</a>, or <a href="/donate/?fund=culture">fund a cultural program</a>.</p>
+      </article>
+      <article>
+        <h2>Families and schools</h2>
+        <p class="measure"><strong>Who it is for.</strong> Families and schools that want reading and calm adult presence in the day.</p>
+        <p class="measure"><strong>What happens.</strong> We offer time, books, and adults who show up. We name a school or a family only when that naming is wanted.</p>
+        <p class="measure"><strong>How to help.</strong> <a href="/contact/">Write to us</a> about a partnership, or <a href="/donate/?fund=general">give where the work needs it</a>.</p>
+      </article>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+
+const description = "Volunteer with Books Over Bullets as a reading partner, room steward, cultural contributor, or correspondent.";
+
+const roles = [
+  {
+    title: "Reading partner",
+    text: "Sit with one reader or a small circle and stay with the text. Show up, read the page, and leave the person able to continue.",
+  },
+  {
+    title: "Room steward",
+    text: "Help a gathering begin on time, welcome people, and leave the room ready for the next meeting.",
+  },
+  {
+    title: "Cultural contributor",
+    text: "Share a language, a history, a craft, or a text you are willing to teach with care, and to have questioned.",
+  },
+  {
+    title: "Correspondent",
+    text: "Speak about the mission in your workplace, school, or congregation, in your own name.",
+  },
+];
+---
+
+<Base title="Get involved" description={description} path="/get-involved/">
+  <PageHead
+    kicker="Get involved"
+    title="Give your time"
+    lede="The work needs people who will stay. Choose a role below, then tell us how you would like to help."
+  />
+  <div class="wrap block">
+    <div class="stack-list">
+      {roles.map((role) => (
+        <article>
+          <h2>{role.title}</h2>
+          <p class="measure">{role.text}</p>
+        </article>
+      ))}
+    </div>
+    <h2>Tell us how you can help</h2>
+    <form id="volunteer-form" class="fields" data-note-form onsubmit="return false">
+      <label>
+        Name
+        <input name="name" type="text" autocomplete="name" required />
+      </label>
+      <label>
+        Email
+        <input name="email" type="email" autocomplete="email" required />
+      </label>
+      <label>
+        Role
+        <select name="role" required>
+          <option value="Reading partner">Reading partner</option>
+          <option value="Room steward">Room steward</option>
+          <option value="Cultural contributor">Cultural contributor</option>
+          <option value="Correspondent">Correspondent</option>
+        </select>
+      </label>
+      <label>
+        Note
+        <textarea name="note" required></textarea>
+      </label>
+      <button class="button button-solid" type="submit">Send</button>
+      <div class="status" data-note-status role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</Base>

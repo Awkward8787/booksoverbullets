@@ -1,0 +1,82 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+
+const description = "Thank you for supporting Books Over Bullets. Tell us how you would like to give.";
+---
+
+<Base title="Thank you" description={description} path="/donate/summary/">
+  <PageHead
+    kicker="Give"
+    title="Thank you"
+    lede="We are grateful you want to support Books Over Bullets. Tell us a little more and we will talk with you about your gift."
+  />
+  <div class="wrap block">
+    <div id="gift-detail" data-pending>
+      <p>Choose a designation and an amount, and we will follow up with you.</p>
+      <div class="actions">
+        <a class="button button-solid" href="/contact/">Write to us</a>
+        <a class="button button-line" href="/donate/">Choose a gift</a>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { formatDollars, giving, parseGift } from "../../lib/selection.js";
+
+  const detail = document.querySelector("#gift-detail");
+  if (detail instanceof HTMLElement) {
+    try {
+      const params = new URLSearchParams(location.search);
+      const result = parseGift(params);
+      if (result.ok) {
+        detail.replaceChildren();
+        const list = document.createElement("dl");
+        list.className = "review-dl";
+        for (const [term, value] of [
+          ["Designation", result.fundLabel],
+          ["Amount", formatDollars(result.amount)],
+        ]) {
+          const dt = document.createElement("dt");
+          dt.textContent = term;
+          const dd = document.createElement("dd");
+          dd.textContent = value;
+          list.append(dt, dd);
+        }
+        const note = document.createElement("p");
+        note.className = "measure";
+        note.textContent = `A gift of ${formatDollars(result.amount)} for ${result.fundLabel}. We would like to talk with you about it.`;
+        const actions = document.createElement("div");
+        actions.className = "actions";
+        if (typeof giving.checkoutUrl === "string" && giving.checkoutUrl.length > 0) {
+          const go = document.createElement("a");
+          go.className = "button button-solid";
+          const url = new URL(giving.checkoutUrl, location.origin);
+          url.searchParams.set("fund", result.fundId);
+          url.searchParams.set("amount", String(result.amount));
+          go.href = url.toString();
+          go.textContent = "Donate";
+          actions.append(go);
+        } else {
+          const write = document.createElement("a");
+          write.className = "button button-solid";
+          write.href = "/contact/";
+          write.textContent = "Write to us";
+          actions.append(write);
+        }
+        const back = document.createElement("a");
+        back.className = "button button-line";
+        back.href = "/donate/";
+        back.textContent = "Change this gift";
+        actions.append(back);
+        detail.append(list, note, actions);
+      } else if ([...params.keys()].length > 0) {
+        const paragraph = detail.querySelector("p");
+        if (paragraph) paragraph.textContent = "Please choose a designation and a whole-dollar amount so we know how you would like to give.";
+      }
+    } finally {
+      detail.classList.add("is-ready");
+    }
+  }
+</script>

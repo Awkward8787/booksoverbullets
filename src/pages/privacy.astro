@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+
+const description = "How Books Over Bullets handles the information visitors choose to share.";
+---
+
+<Base title="Privacy" description={description} path="/privacy/">
+  <PageHead
+    kicker="Notice"
+    title="Privacy"
+    lede="Books Over Bullets respects the privacy of everyone who visits. This notice explains how we handle information you choose to share."
+  />
+  <div class="wrap block prose">
+    <h2>What we ask of you</h2>
+    <p>You can read our pages without an account. If you write to us, offer your time, or sign up to stay connected, share only the name and email you are comfortable giving.</p>
+    <h2>How we use it</h2>
+    <p>We use the details you share to respond to you and to send news you asked for. We do not sell personal information. We do not use advertising trackers on our pages.</p>
+    <h2>Gifts and the collection</h2>
+    <p>If you choose a gift or a piece from the collection, that choice helps us understand what you are asking about when you write to us.</p>
+    <h2>Questions</h2>
+    <p>Privacy questions can be sent through our <a href="/contact/">contact form</a>.</p>
+  </div>
+</Base>

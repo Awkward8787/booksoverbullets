@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import { PRODUCTS } from "../../lib/selection.js";
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product } = Astro.props;
+const description = `${product.name}. ${product.summary}`;
+---
+
+<Base title={product.name} description={description} path={`/shop/${product.slug}/`}>
+  <article class="wrap spread block spread-page">
+    <div class="product-photo">
+      <img src={product.image} alt={product.imageAlt} width="864" height="1152" />
+    </div>
+    <div>
+      <p class="kicker"><span class="rule" aria-hidden="true"></span>Collection</p>
+      <h1>{product.name}</h1>
+      <p class="lede">{product.summary}</p>
+      <p class="measure">{product.detail}</p>
+      <div class="actions">
+        <a class="button button-solid" href={`/shop/hold/?piece=${product.slug}`}>Inquire</a>
+        <a class="button button-line" href="/shop/">All pieces</a>
+      </div>
+    </div>
+  </article>
+</Base>

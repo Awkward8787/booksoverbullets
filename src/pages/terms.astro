@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+
+const description = "Terms for visitors to Books Over Bullets.";
+---
+
+<Base title="Terms" description={description} path="/terms/">
+  <PageHead
+    kicker="Notice"
+    title="Terms"
+    lede="These terms are a general notice for visitors. They explain how to use what we publish, and they are not legal advice."
+  />
+  <div class="wrap block prose">
+    <h2>Reading and sharing</h2>
+    <p>You may read our pages and share links to them. The name Books Over Bullets and the writing we publish belong to the organization. Please do not present them as the work of another group.</p>
+    <h2>Gifts and the collection</h2>
+    <p>When you choose a gift or inquire about a piece, we treat that as a request to talk with you. A member of the organization follows up.</p>
+    <h2>Scope</h2>
+    <p>These terms apply to your use of our pages. They do not name a court or a filing. They are not a substitute for advice about your own situation.</p>
+  </div>
+</Base>

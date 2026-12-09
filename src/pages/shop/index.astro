@@ -1,0 +1,33 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import { PRODUCTS } from "../../lib/selection.js";
+
+const description = "The Books Over Bullets collection: shirts and a canvas tote. Inquire about a piece.";
+---
+
+<Base title="The collection" description={description} path="/shop/">
+  <PageHead
+    kicker="Collection"
+    title="The collection"
+    lede="Shirts and a canvas tote carrying the Books Over Bullets name. Look through the pieces and tell us which one you would like."
+  />
+  <div class="wrap block">
+    <div class="catalog">
+      {
+        PRODUCTS.map((product) => (
+          <article class="piece">
+            <a href={`/shop/${product.slug}/`}>
+              <div class="product-photo">
+                <img src={product.image} alt={product.imageAlt} width="864" height="1152" />
+              </div>
+            </a>
+            <h2><a href={`/shop/${product.slug}/`}>{product.name}</a></h2>
+            <p class="measure">{product.summary}</p>
+            <p><a href={`/shop/${product.slug}/`}>View this piece</a></p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</Base>
