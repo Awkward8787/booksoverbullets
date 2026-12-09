@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+
+const description =
+  "Compose a note to Books Over Bullets about programs, press, a partnership, or volunteering. The website does not deliver messages.";
+---
+
+<Base title="Contact" description={description} path="/contact/">
+  <PageHead
+    kicker="Contact"
+    title="Contact"
+    lede="Use this page to compose a note about programs, the press, a partnership, or volunteering. The note is prepared here. The website does not deliver it."
+  />
+  <div class="wrap block">
+    <form id="contact-form" class="fields" data-note-form onsubmit="return false">
+      <label>
+        Name
+        <input name="name" data-label="Name" type="text" autocomplete="name" required />
+      </label>
+      <label>
+        Email
+        <input name="email" data-label="Email" type="email" autocomplete="email" required />
+      </label>
+      <label>
+        Topic
+        <select name="topic" data-label="Topic" required>
+          <option value="Programs">Programs</option>
+          <option value="Press">Press</option>
+          <option value="Partnership">Partnership</option>
+          <option value="Volunteering">Volunteering</option>
+          <option value="Something else">Something else</option>
+        </select>
+      </label>
+      <label>
+        Note
+        <textarea name="note" data-label="Note" required></textarea>
+      </label>
+      <button class="button button-solid" type="submit">Prepare this note</button>
+      <div class="status" data-note-status role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</Base>

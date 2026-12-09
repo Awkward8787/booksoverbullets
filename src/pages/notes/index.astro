@@ -1,0 +1,27 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import { notes } from "../../lib/notes.js";
+
+const description =
+  "Notes from Books Over Bullets on the name, on pride without contempt, and on culture as part of the lesson.";
+---
+
+<Base title="Notes" description={description} path="/notes/">
+  <PageHead
+    kicker="Notes"
+    title="Notes"
+    lede="Writing from the organization. These notes explain the name and the standards behind the work. They are essays, signed by Books Over Bullets."
+  />
+  <div class="wrap block note-list">
+    {
+      notes.map((note) => (
+        <article>
+          <h2><a href={`/notes/${note.slug}/`}>{note.title}</a></h2>
+          <p class="measure">{note.dek}</p>
+          <p><a href={`/notes/${note.slug}/`}>Read the note</a></p>
+        </article>
+      ))
+    }
+  </div>
+</Base>

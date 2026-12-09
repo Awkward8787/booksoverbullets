@@ -1,0 +1,44 @@
+---
+import Base from "../../layouts/Base.astro";
+import Garment from "../../components/Garment.astro";
+import { PRODUCTS } from "../../lib/selection.js";
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product } = Astro.props;
+const labels = {
+  "badge-tee-ivory": "Drawing of an ivory short-sleeve shirt with the Books Over Bullets seal centered on the chest",
+  "badge-tee-black": "Drawing of a black short-sleeve shirt with the Books Over Bullets seal on an ivory patch",
+  "crewneck-black": "Drawing of a black crewneck with the Books Over Bullets seal on a smaller ivory patch",
+  "carryall-tote": "Drawing of a natural carryall with the Books Over Bullets seal centered on the face",
+};
+const description = `${product.name}. ${product.summary} Selecting it does not place an order.`;
+---
+
+<Base title={product.name} description={description} path={`/shop/${product.slug}/`}>
+  <article class="wrap spread block spread-page">
+    <div class="plate">
+      <Garment
+        shape={product.shape}
+        cloth={product.cloth}
+        rib={product.rib}
+        stroke={product.stroke}
+        patch={product.patch}
+        label={labels[product.slug]}
+      />
+    </div>
+    <div>
+      <p class="kicker"><span class="rule" aria-hidden="true"></span>Collection</p>
+      <h1>{product.name}</h1>
+      <p class="lede">{product.summary}</p>
+      <p class="measure">{product.detail}</p>
+      <p class="measure">This page presents the piece. It does not price it, reserve it, or sell it.</p>
+      <div class="actions">
+        <a class="button button-solid" href={`/shop/hold/?piece=${product.slug}`}>Select this piece</a>
+        <a class="button button-line" href="/shop/">All pieces</a>
+      </div>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,76 @@
+---
+const visit = [
+  { href: "/about/", label: "About" },
+  { href: "/programs/", label: "Programs" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/notes/", label: "Notes" },
+];
+const part = [
+  { href: "/get-involved/", label: "Get involved" },
+  { href: "/donate/", label: "Donate" },
+  { href: "/shop/", label: "Shop" },
+  { href: "/contact/", label: "Contact" },
+];
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand footer-brand" href="/">
+        <img src="/brand/logo.png" alt="" width="879" height="844" />
+        <span class="brand-name">Books Over Bullets</span>
+      </a>
+      <p>An education and community organization for study, cultural awareness, and pride in place of violence.</p>
+    </div>
+    <nav aria-label="Visit">
+      <h2>Visit</h2>
+      <ul class="footer-links">
+        {visit.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Take part">
+      <h2>Take part</h2>
+      <ul class="footer-links">
+        {part.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <section aria-labelledby="newsletter-title">
+      <h2 id="newsletter-title">Hold an address</h2>
+      <p>Write an email address if you want it in front of you. This page shows it back. It does not add you to a mailing list, and Books Over Bullets does not receive it.</p>
+      <form id="newsletter-form" class="newsletter-form" onsubmit="return false">
+        <label class="stack-field" for="newsletter-email">
+          Email address
+          <input id="newsletter-email" name="email" type="email" autocomplete="email" required />
+        </label>
+        <button class="button button-solid" type="submit">Hold this address</button>
+        <div id="newsletter-status" class="status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </div>
+  <div class="wrap colophon">
+    <p>Books Over Bullets</p>
+    <nav aria-label="Notices">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  const form = document.querySelector("#newsletter-form");
+  const status = document.querySelector("#newsletter-status");
+  if (form instanceof HTMLFormElement && status instanceof HTMLElement) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const email = String(new FormData(form).get("email") || "").trim();
+      status.replaceChildren();
+      const paragraph = document.createElement("p");
+      paragraph.textContent = `${email} is shown here and has not been sent. It was not added to a mailing list.`;
+      status.append(paragraph);
+    });
+  }
+</script>

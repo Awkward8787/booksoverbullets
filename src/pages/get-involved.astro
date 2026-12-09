@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+
+const description =
+  "Give time to Books Over Bullets as a reading partner, room steward, cultural contributor, or correspondent.";
+
+const roles = [
+  {
+    title: "Reading partner",
+    text: "Sit with one reader or a small circle and stay with the text. The work is attention: showing up, reading the page, and leaving the person able to continue.",
+  },
+  {
+    title: "Room steward",
+    text: "Help a gathering begin on time, welcome people, and leave the room in order. Stewardship is hospitality with a clock and a standard of care.",
+  },
+  {
+    title: "Cultural contributor",
+    text: "Offer a language, a history, a craft, or a text you are willing to teach with care. The contribution is study shared, prepared well enough for someone else to question it.",
+  },
+  {
+    title: "Correspondent",
+    text: "Speak about the mission in your own workplace, school, or congregation. Speak in your own name. A correspondent does not present themselves as a spokesperson for the organization.",
+  },
+];
+---
+
+<Base title="Get involved" description={description} path="/get-involved/">
+  <PageHead
+    kicker="Volunteer"
+    title="Give time"
+    lede="The work needs people who will stay. These are the roles the organization organizes around. An interest note prepared on this page stays on this page."
+  />
+  <div class="wrap block">
+    <div class="stack-list">
+      {roles.map((role) => (
+        <article>
+          <h2>{role.title}</h2>
+          <p class="measure">{role.text}</p>
+        </article>
+      ))}
+    </div>
+
+    <h2>Write an interest note</h2>
+    <p class="measure">Use the form to compose a note about the role you have in mind. Books Over Bullets does not receive it from this website. You can copy the finished note.</p>
+    <form id="volunteer-form" class="fields" data-note-form onsubmit="return false">
+      <label>
+        Name
+        <input name="name" data-label="Name" type="text" autocomplete="name" required />
+      </label>
+      <label>
+        Email
+        <input name="email" data-label="Email" type="email" autocomplete="email" required />
+      </label>
+      <label>
+        Role
+        <select name="role" data-label="Role" required>
+          <option value="Reading partner">Reading partner</option>
+          <option value="Room steward">Room steward</option>
+          <option value="Cultural contributor">Cultural contributor</option>
+          <option value="Correspondent">Correspondent</option>
+        </select>
+      </label>
+      <label>
+        Note
+        <textarea name="note" data-label="Note" required></textarea>
+      </label>
+      <button class="button button-solid" type="submit">Prepare this note</button>
+      <div class="status" data-note-status role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</Base>

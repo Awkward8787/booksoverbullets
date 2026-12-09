@@ -1,0 +1,28 @@
+---
+import Base from "../../layouts/Base.astro";
+import { notes } from "../../lib/notes.js";
+
+export function getStaticPaths() {
+  return notes.map((note) => ({ params: { slug: note.slug }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const others = notes.filter((item) => item.slug !== note.slug);
+---
+
+<Base title={note.title} description={note.description} path={`/notes/${note.slug}/`}>
+  <article class="wrap essay">
+    <div class="page-head">
+      <p class="kicker"><span class="rule" aria-hidden="true"></span>Note</p>
+      <h1>{note.title}</h1>
+      <p class="dek">{note.dek}</p>
+      <p>Books Over Bullets</p>
+    </div>
+    {note.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <h2>Other notes</h2>
+    <ul>
+      {others.map((item) => <li><a href={`/notes/${item.slug}/`}>{item.title}</a></li>)}
+    </ul>
+    <p><a href="/notes/">All notes</a></p>
+  </article>
+</Base>

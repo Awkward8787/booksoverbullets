@@ -1,0 +1,35 @@
+---
+import { isCurrent, nav } from "../lib/site.js";
+
+const { path } = Astro.props;
+---
+
+<header class="site-header">
+  <p class="mast">Intellect over violence</p>
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img src="/brand/logo.png" alt="" width="879" height="844" />
+      <span class="brand-name">Books Over Bullets</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+      <span class="menu-toggle-label">Menu</span>
+    </button>
+    <nav id="site-menu" class="nav-panel" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class={item.emphasis ? "button button-solid" : undefined}
+            aria-current={isCurrent(item.href, path) ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  import "../scripts/menu.js";
+</script>

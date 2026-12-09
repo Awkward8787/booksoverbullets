@@ -1,0 +1,86 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+
+const description =
+  "Review a gift to Books Over Bullets. Nothing is charged, and this page does not collect card numbers.";
+---
+
+<Base title="Gift review" description={description} path="/donate/summary/">
+  <PageHead
+    kicker="Give"
+    title="Gift review"
+    lede="Nothing has been charged. This website does not collect card numbers or process gifts."
+  />
+  <div class="wrap block">
+    <div id="gift-detail" data-pending>
+      <p>No gift is selected. Nothing has been charged.</p>
+      <p><a class="button button-solid" href="/donate/">Choose a gift</a></p>
+    </div>
+    <noscript>
+      <p>With scripts off, a selection in the page address cannot be read here. Nothing has been charged.</p>
+    </noscript>
+  </div>
+</Base>
+
+<script>
+  import { formatDollars, parseGift, processor } from "../../lib/selection.js";
+
+  const detail = document.querySelector("#gift-detail");
+  if (detail instanceof HTMLElement) {
+    try {
+      const params = new URLSearchParams(location.search);
+      const result = parseGift(params);
+      if (result.ok) {
+        detail.replaceChildren();
+        const list = document.createElement("dl");
+        list.className = "review-dl";
+        const rows = [
+          ["Designation", result.fundLabel],
+          ["Amount", formatDollars(result.amount)],
+          ["Status", "Not charged"],
+        ];
+        for (const [term, value] of rows) {
+          const dt = document.createElement("dt");
+          dt.textContent = term;
+          const dd = document.createElement("dd");
+          dd.textContent = value;
+          list.append(dt, dd);
+        }
+        const note = document.createElement("p");
+        note.className = "measure";
+        note.textContent = result.named
+          ? "This is the amount you named. Nothing has been charged."
+          : "This is a suggested amount. Nothing has been charged.";
+        const back = document.createElement("a");
+        back.className = "button button-solid";
+        back.href = "/donate/";
+        back.textContent = "Change this gift";
+        const actions = document.createElement("div");
+        actions.className = "actions";
+        actions.append(back);
+        if (typeof processor.startCheckout === "function") {
+          const href = processor.startCheckout(result);
+          if (typeof href === "string" && href.length > 0) {
+            const go = document.createElement("a");
+            go.className = "button button-line";
+            go.href = href;
+            go.textContent = "Continue";
+            actions.append(go);
+          }
+        }
+        detail.append(list, note, actions);
+      } else if ([...params.keys()].length > 0) {
+        const paragraph = detail.querySelector("p");
+        if (paragraph) {
+          paragraph.textContent =
+            result.reason === "fund"
+              ? "The designation is missing. Nothing has been charged."
+              : "The amount is missing or is not a whole dollar amount this page can show. Nothing has been charged.";
+        }
+      }
+    } finally {
+      detail.classList.add("is-ready");
+    }
+  }
+</script>

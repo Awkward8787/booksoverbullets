@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+
+const description =
+  "Who Books Over Bullets is: an education and community organization devoted to study, pride, and cultural awareness.";
+---
+
+<Base title="Who we are" description={description} path="/about/">
+  <PageHead
+    kicker="About"
+    title="Who we are"
+    lede="Books Over Bullets is an education and community organization. The name is the mission: intellect where violence is offered as the answer, held with pride and practiced with other people."
+  />
+  <div class="wrap block prose">
+    <h2>The position</h2>
+    <p>
+      The organization exists for people who want study, community, and cultural awareness to be ordinary tools. A mind that has been taught is a form of protection. A room that can hold an argument is a form of protection. The work is to build those tools in public and to keep them in reach.
+    </p>
+    <p>
+      The seal carries an open book and a star, in the shape of a school badge. The book is the instrument. The star marks attention. Together they say the name out loud: Books Over Bullets.
+    </p>
+    <h2>Pride and culture</h2>
+    <p>
+      Pride, in this work, is carriage. It is a person standing in their own name, and a community standing with them, without the need to shrink anyone else. Culture is part of the lesson: history, language, and art read carefully, with the people in the room treated as knowers.
+    </p>
+    <p>
+      Two notes set this out at length: <a href="/notes/pride-without-contempt/">Pride without contempt</a> and <a href="/notes/culture-is-part-of-the-lesson/">Culture is part of the lesson</a>.
+    </p>
+    <h2>How the work is described</h2>
+    <p>
+      This website describes the work by its purpose. It does not publish totals for money, people, or places. A figure belongs in public when the organization can stand behind it. Until then, the account stays qualitative: what the programs are for, what a project resources, and what a gift is meant to supply.
+    </p>
+    <h2>What you can do here</h2>
+    <p>The pages are for reading, for offering time, for reviewing a gift, and for looking at the collection.</p>
+    <ul>
+      <li><a href="/programs/">Programs</a> describe the standing forms of the work.</li>
+      <li><a href="/projects/">Projects</a> name efforts a person can resource.</li>
+      <li><a href="/get-involved/">Get involved</a> lists ways to give time.</li>
+      <li><a href="/donate/">Donate</a> records a gift for review. It does not take payment.</li>
+      <li><a href="/shop/">Shop</a> presents pieces marked with the seal. It does not take an order.</li>
+      <li><a href="/contact/">Contact</a> prepares a note. The website does not deliver it.</li>
+    </ul>
+  </div>
+</Base>

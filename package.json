@@ -1,0 +1,28 @@
+{
+  "name": "books-over-bullets",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Books Over Bullets website",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/sitemap.mjs",
+    "preview": "astro preview --host 127.0.0.1",
+    "brand": "python3 scripts/brand.py",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "check:ui": "node tests/ui-check.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "^5.3.1",
+    "@fontsource/public-sans": "^5.3.1",
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "puppeteer-core": "^26.0.0"
+  }
+}

@@ -1,0 +1,59 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+
+const description =
+  "Programs of Books Over Bullets: shared reading, community rooms, cultural study, and work with families and schools.";
+---
+
+<Base title="Programs" description={description} path="/programs/">
+  <PageHead
+    kicker="Programs"
+    title="Programs"
+    lede="Programs are the standing ways the organization does its work. Each one is described by what a session is for and what the room is asked to do."
+  />
+  <div class="wrap block">
+    <div class="stack-list">
+      <article>
+        <h2>Shared reading</h2>
+        <p class="measure">
+          People read the same text and stay long enough to talk about it. The program is for students and for adults. A session is a table, a text, and a person responsible for the room. The aim is fluency of attention: the ability to follow an argument, to disagree with it, and to leave with the book still in reach.
+        </p>
+        <p class="measure">
+          Shared reading is teaching that expects a person to stay with a hard page. The measure of a session is whether the text was actually read and whether the conversation could hold more than one view.
+        </p>
+      </article>
+      <article>
+        <h2>Community rooms</h2>
+        <p class="measure">
+          A community room is a standing place to gather. It may be a classroom after hours, a library corner, or a hall someone has opened. The program is the practice of hosting: a start time, a welcome, a subject, and adults who remain until the end.
+        </p>
+        <p class="measure">
+          The room is for conversation, study, and planning. People should be able to bring a disagreement in with them and take it home in words. Hospitality here is practical. It is the work of making a place that can be used again next week.
+        </p>
+      </article>
+      <article>
+        <h2>Cultural study</h2>
+        <p class="measure">
+          Cultural study is the program in which history, language, and art are the text. Participants examine the cultures they come from and the cultures beside them with the seriousness they would give any difficult book. The work includes listening.
+        </p>
+        <p class="measure">
+          The standard is the same one named in <a href="/notes/culture-is-part-of-the-lesson/">Culture is part of the lesson</a>. Pride in the room is wide enough for the person next to you. The reading still has to be done.
+        </p>
+      </article>
+      <article>
+        <h2>Families and schools</h2>
+        <p class="measure">
+          Schools and families are where a young person learns which tools are respectable. This program is a partnership posture: reading materials, time, and adults who will show up. The organization names a school or a family only when that naming is wanted and accurate. This page keeps the offer general.
+        </p>
+        <p class="measure">
+          The offer is practical. The question worth asking is whether a student has another way to answer a hard day, and whether the adults around that student are supplied to help.
+        </p>
+      </article>
+    </div>
+    <div class="actions">
+      <a class="button button-solid" href="/get-involved/">Offer time</a>
+      <a class="button button-line" href="/projects/">See the projects</a>
+    </div>
+  </div>
+</Base>

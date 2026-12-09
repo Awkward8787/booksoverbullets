@@ -1,0 +1,142 @@
+---
+import Base from "../layouts/Base.astro";
+import { notes } from "../lib/notes.js";
+
+const description =
+  "Books Over Bullets is an education and community organization for study, cultural awareness, and pride in place of violence.";
+const origin = import.meta.env.PUBLIC_SITE_URL || "";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Books Over Bullets",
+  description,
+};
+if (origin) {
+  jsonLd.url = origin;
+  jsonLd.logo = new URL("/brand/logo.png", origin).href;
+}
+const lead = notes[0];
+---
+
+<Base title="Home" description={description} path="/" jsonLd={jsonLd}>
+  <section class="hero wrap">
+    <div>
+      <h1>Intellect, practiced in public.</h1>
+      <p class="lede">
+        Books Over Bullets is an education and community organization. The position is plain: a hard life still deserves a mind that has been taught, and a community that will practice that teaching out loud.
+      </p>
+      <div class="actions">
+        <a class="button button-solid" href="/programs/">See the programs</a>
+        <a class="button button-line" href="/donate/">Review a gift</a>
+      </div>
+    </div>
+    <div class="hero-seal">
+      <img src="/brand/logo.png" width="879" height="844" alt="Books Over Bullets seal" />
+    </div>
+  </section>
+
+  <ol class="index">
+    <li>
+      <a href="/programs/">
+        <span class="index-num">01</span>
+        <span class="index-title">Programs</span>
+        <span class="index-text">Reading, rooms, culture, and the adults who stay.</span>
+      </a>
+    </li>
+    <li>
+      <a href="/projects/">
+        <span class="index-num">02</span>
+        <span class="index-title">Projects</span>
+        <span class="index-text">Work a person can resource, described by its purpose.</span>
+      </a>
+    </li>
+    <li>
+      <a href="/notes/">
+        <span class="index-num">03</span>
+        <span class="index-title">Notes</span>
+        <span class="index-text">Writing from the organization about the name, pride, and culture.</span>
+      </a>
+    </li>
+    <li>
+      <a href="/get-involved/">
+        <span class="index-num">04</span>
+        <span class="index-title">Get involved</span>
+        <span class="index-text">Roles for people who can give time and attention.</span>
+      </a>
+    </li>
+  </ol>
+
+  <section class="wrap split-copy" aria-labelledby="name-title">
+    <h2 id="name-title">The name is a sentence.</h2>
+    <div class="prose">
+      <p>
+        Books Over Bullets chooses study where violence is offered as the only serious reply. The sentence asks a community to make that choice visible: in rooms, in reading, and in the way people carry themselves.
+      </p>
+      <p>
+        The seal is a school badge for that sentence. An open book, a star, and the name. It is meant to be lived up to. A full account of the name is in <a href="/notes/a-sentence-not-a-slogan/">A sentence, not a slogan</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="principles-title">
+    <h2 id="principles-title">What the work rests on</h2>
+    <ol class="principles">
+      <li>
+        <div class="principle">
+          <span class="num">01</span>
+          <div>
+            <h3>Study</h3>
+            <p>Reading is how a person learns to name what is happening and to argue inside language. The habit is public: a text, a table, and enough time to finish the thought.</p>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="principle">
+          <span class="num">02</span>
+          <div>
+            <h3>Community</h3>
+            <p>Lasting safety is made with other people. Shared rooms, shared tables, and adults who remain until the gathering is actually over.</p>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="principle">
+          <span class="num">03</span>
+          <div>
+            <h3>Pride</h3>
+            <p>Pride here is the decision to carry your name, your people, and your effort at full height. It is complete without a target. Read <a href="/notes/pride-without-contempt/">Pride without contempt</a>.</p>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="principle">
+          <span class="num">04</span>
+          <div>
+            <h3>Culture</h3>
+            <p>History, language, and art sit inside the curriculum. They are read with the same rigor as any other text. That standard is set out in <a href="/notes/culture-is-part-of-the-lesson/">Culture is part of the lesson</a>.</p>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap block" aria-labelledby="note-title">
+    <p class="kicker"><span class="rule" aria-hidden="true"></span>From the notes</p>
+    <h2 id="note-title"><a href={`/notes/${lead.slug}/`}>{lead.title}</a></h2>
+    <p class="measure">{lead.dek}</p>
+    <div class="actions">
+      <a class="button button-line" href="/notes/">All notes</a>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="give-title">
+    <div class="wrap">
+      <h2 id="give-title">A gift keeps the work supplied.</h2>
+      <p class="measure">Books, rooms, and programs need material support. The review on this website records a gift. It does not charge a card.</p>
+      <div class="actions">
+        <a class="button button-solid" href="/donate/">Review a gift</a>
+        <a class="button button-line" href="/shop/">See the collection</a>
+      </div>
+    </div>
+  </section>
+</Base>
