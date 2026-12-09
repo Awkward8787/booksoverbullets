@@ -1,25 +1,16 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PageHead from "../../components/PageHead.astro";
-import Garment from "../../components/Garment.astro";
 import { PRODUCTS } from "../../lib/selection.js";
 
-const description =
-  "The Books Over Bullets collection: shirts and a carryall marked with the seal. These pages present the pieces and do not take an order.";
-
-const labels = {
-  "badge-tee-ivory": "Drawing of an ivory short-sleeve shirt with the Books Over Bullets seal centered on the chest",
-  "badge-tee-black": "Drawing of a black short-sleeve shirt with the Books Over Bullets seal on an ivory patch",
-  "crewneck-black": "Drawing of a black crewneck with the Books Over Bullets seal on a smaller ivory patch",
-  "carryall-tote": "Drawing of a natural carryall with the Books Over Bullets seal centered on the face",
-};
+const description = "The Books Over Bullets collection: shirts and a canvas tote. Inquire about a piece.";
 ---
 
 <Base title="The collection" description={description} path="/shop/">
   <PageHead
     kicker="Collection"
     title="The collection"
-    lede="Clothing and a carryall marked with the seal. The plates are drawings of how the mark sits. Selecting a piece records it on the next page. It does not set a price, reserve a piece, or place an order."
+    lede="Shirts and a canvas tote carrying the Books Over Bullets name. Look through the pieces and tell us which one you would like."
   />
   <div class="wrap block">
     <div class="catalog">
@@ -27,15 +18,8 @@ const labels = {
         PRODUCTS.map((product) => (
           <article class="piece">
             <a href={`/shop/${product.slug}/`}>
-              <div class="plate">
-                <Garment
-                  shape={product.shape}
-                  cloth={product.cloth}
-                  rib={product.rib}
-                  stroke={product.stroke}
-                  patch={product.patch}
-                  label={labels[product.slug]}
-                />
+              <div class="product-photo">
+                <img src={product.image} alt={product.imageAlt} width="864" height="1152" />
               </div>
             </a>
             <h2><a href={`/shop/${product.slug}/`}>{product.name}</a></h2>

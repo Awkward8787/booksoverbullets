@@ -302,16 +302,74 @@ main:focus-visible {
   padding: 2.25rem 0 2.75rem;
 }
 
-.hero-seal {
-  background: var(--night);
-  display: grid;
-  place-items: center;
-  padding: 1.1rem;
+.hero-mark {
+  justify-self: center;
+  width: min(100%, 20rem);
+  padding: 1rem 1rem 0.75rem;
+  border: 1px solid var(--gold);
+  background: transparent;
 }
 
-.hero-seal img {
-  width: min(100%, 22rem);
+.hero-mark img {
+  width: 100%;
   height: auto;
+  display: block;
+}
+
+.still {
+  margin: 0;
+}
+
+.still img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.product-photo {
+  background: #e7e0d4;
+  border-top: 3px solid var(--gold);
+}
+
+.product-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.quad {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.welcome {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.8s ease both;
+  }
+
+  .rise-late {
+    animation-delay: 0.12s;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .index {
@@ -416,7 +474,6 @@ main:focus-visible {
 
 .band :focus-visible,
 .site-footer :focus-visible,
-.hero-seal :focus-visible,
 .skip:focus-visible {
   outline-color: var(--cream);
 }
@@ -441,60 +498,6 @@ main:focus-visible {
 .catalog {
   display: grid;
   gap: 2.25rem;
-}
-
-.plate {
-  background: #e5ddcf;
-  border-top: 3px solid var(--gold);
-  padding: 1.5rem 1rem 1.75rem;
-}
-
-.garment {
-  position: relative;
-  width: min(100%, 18.5rem);
-  margin-inline: auto;
-}
-
-.garment svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.garment .patch,
-.garment .seal {
-  position: absolute;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.garment .seal {
-  width: 34%;
-  top: 56%;
-  z-index: 1;
-}
-
-.garment .patch {
-  width: 46%;
-  aspect-ratio: 1;
-  top: 56%;
-  background: var(--patch, #f4efe4);
-  border: 2px solid var(--gold);
-}
-
-.garment[data-shape="crew"] .seal {
-  width: 26%;
-  top: 55%;
-}
-
-.garment[data-shape="crew"] .patch {
-  width: 36%;
-  top: 55%;
-}
-
-.garment[data-shape="tote"] .seal {
-  width: 40%;
-  top: 64%;
 }
 
 .piece h2 {
@@ -914,6 +917,11 @@ legend {
 }
 
 @media (min-width: 800px) {
+  .quad,
+  .welcome {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .index {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

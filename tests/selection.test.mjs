@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { FUNDS, PRESET_AMOUNTS, PRODUCTS, parseGift, processor, productBySlug } from "../src/lib/selection.js";
+import { FUNDS, PRESET_AMOUNTS, PRODUCTS, giving, parseGift, productBySlug } from "../src/lib/selection.js";
 
 test("funds and suggested amounts are the public set", () => {
   assert.deepEqual(FUNDS.map((fund) => fund.id), ["books", "rooms", "culture", "general"]);
@@ -13,7 +13,7 @@ test("funds and suggested amounts are the public set", () => {
 });
 
 test("products have no prices or stock claims", () => {
-  assert.equal(PRODUCTS.length, 4);
+  assert.equal(PRODUCTS.length, 5);
   const slugs = new Set();
   for (const product of PRODUCTS) {
     assert.equal(slugs.has(product.slug), false);
@@ -58,7 +58,6 @@ test("named amount wins only when Other is chosen", () => {
   assert.equal(result.named, false);
 });
 
-test("checkout hook is unset", () => {
-  assert.equal(processor.id, "none");
-  assert.equal(processor.startCheckout, null);
+test("checkout url is unset", () => {
+  assert.equal(giving.checkoutUrl, null);
 });

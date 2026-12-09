@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import { notes } from "../lib/notes.js";
 
 const description =
-  "Books Over Bullets is an education and community organization for study, cultural awareness, and pride in place of violence.";
+  "Books Over Bullets is an education and community organization devoted to reading, cultural awareness, and pride in place of violence.";
 const origin = import.meta.env.PUBLIC_SITE_URL || "";
 const jsonLd = {
   "@context": "https://schema.org",
@@ -20,73 +20,62 @@ const lead = notes[0];
 
 <Base title="Home" description={description} path="/" jsonLd={jsonLd}>
   <section class="hero wrap">
-    <div>
-      <h1>Intellect, practiced in public.</h1>
+    <div class="rise">
+      <p class="kicker"><span class="rule" aria-hidden="true"></span>Education and community</p>
+      <h1>Study, pride, and care for one another.</h1>
       <p class="lede">
-        Books Over Bullets is an education and community organization. The position is plain: a hard life still deserves a mind that has been taught, and a community that will practice that teaching out loud.
+        Books Over Bullets brings people together to read, to learn their history, and to look after their community. We choose intellect where harm is offered as the easy answer.
       </p>
       <div class="actions">
-        <a class="button button-solid" href="/programs/">See the programs</a>
-        <a class="button button-line" href="/donate/">Review a gift</a>
+        <a class="button button-solid" href="/programs/">See our programs</a>
+        <a class="button button-line" href="/donate/">Give</a>
       </div>
     </div>
-    <div class="hero-seal">
-      <img src="/brand/logo.png" width="879" height="844" alt="Books Over Bullets seal" />
+    <div class="hero-mark rise rise-late">
+      <img src="/brand/logo.png" width="879" height="844" alt="Books Over Bullets" />
     </div>
   </section>
 
-  <ol class="index">
-    <li>
-      <a href="/programs/">
-        <span class="index-num">01</span>
-        <span class="index-title">Programs</span>
-        <span class="index-text">Reading, rooms, culture, and the adults who stay.</span>
-      </a>
-    </li>
-    <li>
-      <a href="/projects/">
-        <span class="index-num">02</span>
-        <span class="index-title">Projects</span>
-        <span class="index-text">Work a person can resource, described by its purpose.</span>
-      </a>
-    </li>
-    <li>
-      <a href="/notes/">
-        <span class="index-num">03</span>
-        <span class="index-title">Notes</span>
-        <span class="index-text">Writing from the organization about the name, pride, and culture.</span>
-      </a>
-    </li>
-    <li>
-      <a href="/get-involved/">
-        <span class="index-num">04</span>
-        <span class="index-title">Get involved</span>
-        <span class="index-text">Roles for people who can give time and attention.</span>
-      </a>
-    </li>
-  </ol>
-
-  <section class="wrap split-copy" aria-labelledby="name-title">
-    <h2 id="name-title">The name is a sentence.</h2>
-    <div class="prose">
-      <p>
-        Books Over Bullets chooses study where violence is offered as the only serious reply. The sentence asks a community to make that choice visible: in rooms, in reading, and in the way people carry themselves.
-      </p>
-      <p>
-        The seal is a school badge for that sentence. An open book, a star, and the name. It is meant to be lived up to. A full account of the name is in <a href="/notes/a-sentence-not-a-slogan/">A sentence, not a slogan</a>.
-      </p>
+  <section class="wrap block" aria-labelledby="programs-title">
+    <h2 id="programs-title">Programs</h2>
+    <p class="measure">Four standing ways we do the work. Each one is a practice people can join.</p>
+    <div class="quad">
+      <article>
+        <h3>Shared reading</h3>
+        <p>Students and adults read the same text and stay long enough to talk about it.</p>
+      </article>
+      <article>
+        <h3>Community rooms</h3>
+        <p>A regular place to gather, with a welcome, a subject, and adults who remain.</p>
+      </article>
+      <article>
+        <h3>Cultural study</h3>
+        <p>History, language, and art taught with the same seriousness as any other text.</p>
+      </article>
+      <article>
+        <h3>Families and schools</h3>
+        <p>Time, books, and adults who show up for the young people already in their care.</p>
+      </article>
+    </div>
+    <div class="actions">
+      <a class="button button-line" href="/programs/">Read about the programs</a>
     </div>
   </section>
 
-  <section class="wrap" aria-labelledby="principles-title">
-    <h2 id="principles-title">What the work rests on</h2>
+  <figure class="still">
+    <img src="/images/reading.jpg" width="1280" height="720" alt="Closed books stacked beside an open book on a dark wooden table." />
+  </figure>
+
+  <section class="wrap block" aria-labelledby="toward-title">
+    <h2 id="toward-title">What we work toward</h2>
+    <p class="measure">This is the difference we hope to make.</p>
     <ol class="principles">
       <li>
         <div class="principle">
           <span class="num">01</span>
           <div>
-            <h3>Study</h3>
-            <p>Reading is how a person learns to name what is happening and to argue inside language. The habit is public: a text, a table, and enough time to finish the thought.</p>
+            <h3>Readers with stamina</h3>
+            <p>People who can stay with a difficult page and come back the next week.</p>
           </div>
         </div>
       </li>
@@ -94,8 +83,8 @@ const lead = notes[0];
         <div class="principle">
           <span class="num">02</span>
           <div>
-            <h3>Community</h3>
-            <p>Lasting safety is made with other people. Shared rooms, shared tables, and adults who remain until the gathering is actually over.</p>
+            <h3>Rooms that can hold an argument</h3>
+            <p>Gatherings where disagreement stays in language and the chairs are set out again.</p>
           </div>
         </div>
       </li>
@@ -103,8 +92,8 @@ const lead = notes[0];
         <div class="principle">
           <span class="num">03</span>
           <div>
-            <h3>Pride</h3>
-            <p>Pride here is the decision to carry your name, your people, and your effort at full height. It is complete without a target. Read <a href="/notes/pride-without-contempt/">Pride without contempt</a>.</p>
+            <h3>Books within reach</h3>
+            <p>Shelves, bags, and classrooms where a book can be picked up without a performance.</p>
           </div>
         </div>
       </li>
@@ -112,16 +101,67 @@ const lead = notes[0];
         <div class="principle">
           <span class="num">04</span>
           <div>
-            <h3>Culture</h3>
-            <p>History, language, and art sit inside the curriculum. They are read with the same rigor as any other text. That standard is set out in <a href="/notes/culture-is-part-of-the-lesson/">Culture is part of the lesson</a>.</p>
+            <h3>Pride with room for others</h3>
+            <p>Young people who know their history and their worth, and who leave space beside them.</p>
           </div>
         </div>
       </li>
     </ol>
   </section>
 
+  <section class="wrap block" aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects you can support</h2>
+    <div class="stack-list">
+      <article>
+        <h3>A shelf of books</h3>
+        <p>Materials for a room where people can read.</p>
+        <p><a href="/donate/?fund=books">Support books</a></p>
+      </article>
+      <article>
+        <h3>A study circle</h3>
+        <p>A repeating meeting with a text and a host.</p>
+        <p><a href="/donate/?fund=rooms">Support gatherings</a></p>
+      </article>
+      <article>
+        <h3>A cultural program</h3>
+        <p>History, language, or art taught as the lesson.</p>
+        <p><a href="/donate/?fund=culture">Support cultural programs</a></p>
+      </article>
+    </div>
+    <div class="actions">
+      <a class="button button-line" href="/projects/">See all projects</a>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="welcome-title">
+    <h2 id="welcome-title">Who we welcome</h2>
+    <p class="measure">The work depends on people willing to give time, a room, or a gift. We are glad to hear from:</p>
+    <ul class="welcome">
+      <li>
+        <h3>Educators</h3>
+        <p>Teachers and school staff who want reading to be part of the day.</p>
+      </li>
+      <li>
+        <h3>Families</h3>
+        <p>Parents and caregivers keeping books where children can reach them.</p>
+      </li>
+      <li>
+        <h3>Neighbors</h3>
+        <p>People who can host a conversation or sit with a reader.</p>
+      </li>
+      <li>
+        <h3>Donors</h3>
+        <p>Anyone who wants books, rooms, and programs to stay supplied.</p>
+      </li>
+    </ul>
+    <div class="actions">
+      <a class="button button-solid" href="/get-involved/">Get involved</a>
+      <a class="button button-line" href="/contact/">Write to us</a>
+    </div>
+  </section>
+
   <section class="wrap block" aria-labelledby="note-title">
-    <p class="kicker"><span class="rule" aria-hidden="true"></span>From the notes</p>
+    <p class="kicker"><span class="rule" aria-hidden="true"></span>From our notes</p>
     <h2 id="note-title"><a href={`/notes/${lead.slug}/`}>{lead.title}</a></h2>
     <p class="measure">{lead.dek}</p>
     <div class="actions">
@@ -131,10 +171,10 @@ const lead = notes[0];
 
   <section class="band" aria-labelledby="give-title">
     <div class="wrap">
-      <h2 id="give-title">A gift keeps the work supplied.</h2>
-      <p class="measure">Books, rooms, and programs need material support. The review on this website records a gift. It does not charge a card.</p>
+      <h2 id="give-title">Give to the work.</h2>
+      <p class="measure">A gift supports books, places to gather, and programs that treat culture as part of learning.</p>
       <div class="actions">
-        <a class="button button-solid" href="/donate/">Review a gift</a>
+        <a class="button button-solid" href="/donate/">Donate</a>
         <a class="button button-line" href="/shop/">See the collection</a>
       </div>
     </div>

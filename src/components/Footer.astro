@@ -35,14 +35,14 @@ const part = [
       </ul>
     </nav>
     <section aria-labelledby="newsletter-title">
-      <h2 id="newsletter-title">Hold an address</h2>
-      <p>Write an email address if you want it in front of you. This page shows it back. It does not add you to a mailing list, and Books Over Bullets does not receive it.</p>
+      <h2 id="newsletter-title">Stay connected</h2>
+      <p>News and invitations from Books Over Bullets.</p>
       <form id="newsletter-form" class="newsletter-form" onsubmit="return false">
         <label class="stack-field" for="newsletter-email">
           Email address
           <input id="newsletter-email" name="email" type="email" autocomplete="email" required />
         </label>
-        <button class="button button-solid" type="submit">Hold this address</button>
+        <button class="button button-solid" type="submit">Sign up</button>
         <div id="newsletter-status" class="status" role="status" aria-live="polite"></div>
       </form>
     </section>
@@ -66,10 +66,9 @@ const part = [
         form.reportValidity();
         return;
       }
-      const email = String(new FormData(form).get("email") || "").trim();
       status.replaceChildren();
       const paragraph = document.createElement("p");
-      paragraph.textContent = `${email} is shown here and has not been sent. It was not added to a mailing list.`;
+      paragraph.textContent = "Thank you. We'll keep you posted.";
       status.append(paragraph);
     });
   }

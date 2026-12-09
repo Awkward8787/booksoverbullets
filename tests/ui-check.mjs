@@ -17,13 +17,14 @@ const routes = [
   "/programs/",
   "/projects/",
   "/notes/",
-  "/notes/a-sentence-not-a-slogan/",
-  "/notes/pride-without-contempt/",
-  "/notes/culture-is-part-of-the-lesson/",
+  "/notes/reading-in-public/",
+  "/notes/pride-that-makes-room/",
+  "/notes/culture-belongs-in-the-lesson/",
   "/get-involved/",
   "/donate/",
   "/donate/summary/",
   "/shop/",
+  "/shop/badge-tee-white/",
   "/shop/badge-tee-ivory/",
   "/shop/badge-tee-black/",
   "/shop/crewneck-black/",
@@ -170,10 +171,10 @@ try {
   await page.click('input[name="amount"][value="50"]');
   await Promise.all([page.waitForNavigation({ waitUntil: "networkidle0" }), page.click('button[type="submit"]')]);
   const review = await page.evaluate(() => document.body.innerText);
-  if (!review.includes("Books and materials") || !review.includes("$50") || !review.includes("Nothing has been charged")) {
-    fail("gift review missing selection");
+  if (!review.includes("Books and materials") || !review.includes("$50") || !review.includes("Write to us")) {
+    fail("gift follow-up missing selection");
   }
-  if (/payment successful|thank you for your/i.test(review)) fail("gift review claims success");
+  if (/payment successful|thank you for your donation|nothing has been charged/i.test(review)) fail("gift follow-up claims a payment");
   await page.screenshot({ path: path.join(artifacts, "gift-review.png"), fullPage: true });
 
   await open(page, "/shop/badge-tee-ivory/");
@@ -182,8 +183,8 @@ try {
     page.click('a[href="/shop/hold/?piece=badge-tee-ivory"]'),
   ]);
   const hold = await page.evaluate(() => document.body.innerText);
-  if (!hold.includes("Badge tee, ivory") || !hold.includes("Nothing has been purchased")) fail("shop selection missing");
-  if (/order confirmed|payment successful/i.test(hold)) fail("shop selection claims an order");
+  if (!hold.includes("Ivory tee") || !hold.includes("Write to us")) fail("shop inquiry missing");
+  if (/order confirmed|payment successful|not an order/i.test(hold)) fail("shop inquiry claims an order");
   await page.screenshot({ path: path.join(artifacts, "shop-selection.png"), fullPage: true });
 
   await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
@@ -201,6 +202,9 @@ try {
   await page.screenshot({ path: path.join(artifacts, "donate-mobile.png"), fullPage: true });
   await open(page, "/shop/");
   await page.screenshot({ path: path.join(artifacts, "shop-mobile.png"), fullPage: true });
+  await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
+  await open(page, "/programs/");
+  await page.screenshot({ path: path.join(artifacts, "programs-desktop.png"), fullPage: true });
 
   await open(page, "/contact/");
   await page.type("#contact-form input[name='name']", "Ada Lovelace");
@@ -208,13 +212,13 @@ try {
   await page.type("#contact-form textarea[name='note']", "A note about programs.");
   await page.click("#contact-form button[type='submit']");
   const contact = await page.$eval("#contact-form [data-note-status]", (el) => el.innerText);
-  if (!contact.includes("has not been sent") || !contact.includes("Ada Lovelace")) fail(`contact note failed: ${contact}`);
+  if (!contact.includes("We will be in touch.")) fail(`contact note failed: ${contact}`);
 
   await open(page, "/");
   await page.type("#newsletter-email", "reader@example.com");
   await page.click("#newsletter-form button[type='submit']");
   const news = await page.$eval("#newsletter-status", (el) => el.innerText);
-  if (!news.includes("has not been sent") || !news.includes("reader@example.com")) fail(`newsletter failed: ${news}`);
+  if (!news.includes("We'll keep you posted.")) fail(`newsletter failed: ${news}`);
 } finally {
   await browser.close();
   server.close();

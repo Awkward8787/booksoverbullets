@@ -3,15 +3,14 @@ import Base from "../../layouts/Base.astro";
 import PageHead from "../../components/PageHead.astro";
 import { FUNDS, PRESET_AMOUNTS } from "../../lib/selection.js";
 
-const description =
-  "Review a gift to Books Over Bullets for books, rooms, cultural programs, or wherever the work is short. This page does not take payment.";
+const description = "Give to Books Over Bullets for books, gatherings, cultural programs, or wherever the work needs support.";
 ---
 
 <Base title="Give" description={description} path="/donate/">
   <PageHead
     kicker="Give"
     title="Give"
-    lede="A gift supports books, rooms, and programs. Choose a designation and an amount. The next page is a review. You will not be charged. This website does not collect card numbers."
+    lede="Your gift supports books, rooms for gathering, and cultural programs. Choose a designation and an amount, then continue."
   />
   <div class="wrap block">
     <form id="gift-form" action="/donate/summary/" method="get">
@@ -32,10 +31,9 @@ const description =
           }
         </div>
       </fieldset>
-
       <fieldset>
         <legend>Amount</legend>
-        <p class="measure">Suggested amounts are starting points. You can choose one, or name a whole-dollar amount of your own.</p>
+        <p class="measure">Choose a suggested amount, or name your own in whole dollars.</p>
         <div class="amounts">
           {
             PRESET_AMOUNTS.map((amount, index) => (
@@ -53,13 +51,12 @@ const description =
           </label>
         </div>
         <div class="stack-field amount-custom">
-          <label for="custom-amount">Whole dollars, read when you choose Other amount</label>
+          <label for="custom-amount">Whole dollars, if you chose Other amount</label>
           <input id="custom-amount" name="custom" type="number" inputmode="numeric" min="1" max="1000000" step="1" />
         </div>
       </fieldset>
-
       <div class="actions">
-        <button class="button button-solid" type="submit">Review this gift</button>
+        <button class="button button-solid" type="submit">Donate</button>
       </div>
     </form>
   </div>
@@ -68,8 +65,7 @@ const description =
 <script>
   const form = document.querySelector("#gift-form");
   if (form instanceof HTMLFormElement) {
-    const params = new URLSearchParams(location.search);
-    const fund = params.get("fund");
+    const fund = new URLSearchParams(location.search).get("fund");
     if (fund) {
       const match = form.querySelector(`input[name="fund"][value="${CSS.escape(fund)}"]`);
       if (match instanceof HTMLInputElement) match.checked = true;
@@ -77,9 +73,7 @@ const description =
     const other = form.querySelector('input[name="amount"][value="other"]');
     const custom = form.querySelector('input[name="custom"]');
     const sync = () => {
-      if (custom instanceof HTMLInputElement && other instanceof HTMLInputElement) {
-        custom.required = other.checked;
-      }
+      if (custom instanceof HTMLInputElement && other instanceof HTMLInputElement) custom.required = other.checked;
     };
     form.querySelectorAll('input[name="amount"]').forEach((input) => input.addEventListener("change", sync));
     sync();

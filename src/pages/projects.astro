@@ -3,28 +3,28 @@ import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
 
 const description =
-  "Projects a person can resource at Books Over Bullets: books, study circles, public conversations, and cultural programs.";
+  "Support a Books Over Bullets project: books, a study circle, a public conversation, or a cultural program.";
 
 const projects = [
   {
     title: "A shelf of books",
     fund: "books",
-    text: "Books that can be picked up without a gate or a performance. Support for this project is for materials: the books themselves and the simple means of keeping them in a room where people can reach them.",
+    text: "Books people can pick up without a fee or a performance, and the simple means of keeping them in a room.",
   },
   {
     title: "A study circle",
     fund: "rooms",
-    text: "A repeating meeting with a text and a host. Support keeps the circle supplied and gives the host what the room needs in order to open and to close with care.",
+    text: "A repeating meeting with a text and a host, supplied so the circle can open and close with care.",
   },
   {
     title: "A public conversation",
     fund: "rooms",
-    text: "A planned gathering on a question the community is already living with. Support is for the preparation and the hospitality that let people stay through the difficult part of the discussion.",
+    text: "A planned gathering on a question the community is already living with, including the hospitality that lets people stay.",
   },
   {
     title: "A cultural program",
     fund: "culture",
-    text: "Teaching that treats culture as curriculum: a series, a workshop, or a lesson built around history, language, or art. Support is for the materials and the time of the people leading it.",
+    text: "A series, a workshop, or a lesson in which history, language, or art is the curriculum.",
   },
 ];
 ---
@@ -33,7 +33,7 @@ const projects = [
   <PageHead
     kicker="Projects"
     title="Projects"
-    lede="Projects are efforts a person can resource. They are named by what the support is for, and each one can be carried into a gift review."
+    lede="These are efforts you can resource. Each one names what a gift is for. You can also give without choosing, and we will direct it where the work is short."
   />
   <div class="wrap block">
     <div class="stack-list">
@@ -44,15 +44,12 @@ const projects = [
             <p class="measure">{project.text}</p>
             <p>
               <a class="button button-line" href={`/donate/?fund=${project.fund}`}>
-                Resource this project
+                Support this project
               </a>
             </p>
           </article>
         ))
       }
     </div>
-    <p class="measure">
-      A gift can also be left undesignated, for whichever part of the work is short. That choice is on the <a href="/donate/">gift page</a>.
-    </p>
   </div>
 </Base>

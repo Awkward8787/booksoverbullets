@@ -3,15 +3,14 @@ import Base from "../../layouts/Base.astro";
 import PageHead from "../../components/PageHead.astro";
 import { notes } from "../../lib/notes.js";
 
-const description =
-  "Notes from Books Over Bullets on the name, on pride without contempt, and on culture as part of the lesson.";
+const description = "Notes from Books Over Bullets on reading, pride, and culture in the lesson.";
 ---
 
 <Base title="Notes" description={description} path="/notes/">
   <PageHead
     kicker="Notes"
     title="Notes"
-    lede="Writing from the organization. These notes explain the name and the standards behind the work. They are essays, signed by Books Over Bullets."
+    lede="Short essays from the organization on the standards we hold: how we read, what we mean by pride, and why culture belongs in the lesson."
   />
   <div class="wrap block note-list">
     {

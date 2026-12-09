@@ -1,92 +1,82 @@
 /**
  * Gift and merchandise selection.
  *
- * processor.startCheckout stays null until a payment processor is connected.
- * When set, it must be a function that accepts a successful parseGift result
- * and returns a URL string. The pages do not charge a card while it is null.
- * See the README. Do not describe this hook on the public site.
+ * giving.checkoutUrl stays null until a payment processor is connected.
+ * Set it to the processor URL. The follow-up page links there and adds
+ * fund and amount as query parameters. See the README.
  */
 
 export const FUNDS = [
   {
     id: "books",
     label: "Books and materials",
-    text: "Books and the ordinary supplies that keep them in a room where people can reach them.",
+    text: "Books and the supplies that keep them in a room where people can reach them.",
   },
   {
     id: "rooms",
     label: "Rooms and gatherings",
-    text: "A place to meet, and the time and care it takes to host people all the way through.",
+    text: "A place to meet, and the care it takes to host people well.",
   },
   {
     id: "culture",
     label: "Cultural programs",
-    text: "History, language, and art taught as the lesson, not as a break from it.",
+    text: "History, language, and art taught as part of the lesson.",
   },
   {
     id: "general",
     label: "Where the work needs it",
-    text: "Support that the organization can direct to whichever part of the work is short.",
+    text: "Support directed to whichever part of the work needs it most.",
   },
 ];
 
 export const PRESET_AMOUNTS = [25, 50, 100, 250];
 
+export const giving = {
+  checkoutUrl: null,
+};
+
 export const PRODUCTS = [
   {
+    slug: "badge-tee-white",
+    name: "White tee",
+    summary: "A white short-sleeve shirt with Books Over Bullets on the chest.",
+    detail: "A clean white shirt for everyday wear, with the name centered where it can be read.",
+    image: "/shop/badge-tee-white.jpg",
+    imageAlt: "White short-sleeve shirt with Books Over Bullets on the chest",
+  },
+  {
     slug: "badge-tee-ivory",
-    name: "Badge tee, ivory",
-    summary: "A short-sleeve shirt with the seal centered on the chest.",
-    detail:
-      "The ivory ground leaves the black and gold of the seal intact. The mark sits in the center of the chest, large enough to read as a badge.",
-    shape: "tee",
-    cloth: "#f4efe4",
-    rib: "#e3d8c4",
-    stroke: "#c9bfae",
-    patch: "",
+    name: "Ivory tee",
+    summary: "An ivory short-sleeve shirt with Books Over Bullets on the chest.",
+    detail: "A warm ivory shirt for everyday wear, with the name centered on the chest.",
+    image: "/shop/badge-tee-ivory.jpg",
+    imageAlt: "Ivory short-sleeve shirt with Books Over Bullets on the chest",
   },
   {
     slug: "badge-tee-black",
-    name: "Badge tee, black",
-    summary: "A black short-sleeve shirt with the seal on an ivory patch.",
-    detail:
-      "On a black shirt the seal needs its own ground. An ivory patch, edged in gold, carries the full mark on the chest. The patch is sewn into the design the way a varsity letter is, rather than lost in the dark.",
-    shape: "tee",
-    cloth: "#161616",
-    rib: "#0c0c0c",
-    stroke: "#000000",
-    patch: "#f4efe4",
+    name: "Black tee",
+    summary: "A black short-sleeve shirt with Books Over Bullets on the chest.",
+    detail: "A black shirt with the name printed in gold and white on the chest.",
+    image: "/shop/badge-tee-black.jpg",
+    imageAlt: "Black short-sleeve shirt with Books Over Bullets on the chest",
   },
   {
     slug: "crewneck-black",
-    name: "Crewneck, black",
-    summary: "A black crewneck with a smaller seal on an ivory patch.",
-    detail:
-      "The same ivory patch, reduced, sits on the chest of a long-sleeve crewneck. The mark is quieter. The shirt is still plainly Books Over Bullets.",
-    shape: "crew",
-    cloth: "#161616",
-    rib: "#0c0c0c",
-    stroke: "#000000",
-    patch: "#f4efe4",
+    name: "Black crewneck",
+    summary: "A black crewneck with Books Over Bullets on the chest.",
+    detail: "A long-sleeve crewneck for cooler days, with Books Over Bullets on the chest.",
+    image: "/shop/crewneck-black.jpg",
+    imageAlt: "Black crewneck sweatshirt with Books Over Bullets on the chest",
   },
   {
     slug: "carryall-tote",
-    name: "Carryall tote",
-    summary: "A natural carryall with the seal centered on the face.",
-    detail:
-      "A bag for books. The seal is centered on the outer face, on the natural ground, with no patch behind it.",
-    shape: "tote",
-    cloth: "#e4cfae",
-    rib: "#c2a67a",
-    stroke: "#8c7048",
-    patch: "",
+    name: "Canvas tote",
+    summary: "A natural canvas tote with Books Over Bullets on the front.",
+    detail: "A carryall for books and daily use, with the name centered on the front.",
+    image: "/shop/carryall-tote.jpg",
+    imageAlt: "Natural canvas tote with Books Over Bullets on the front",
   },
 ];
-
-export const processor = {
-  id: "none",
-  startCheckout: null,
-};
 
 const MIN_AMOUNT = 1;
 const MAX_AMOUNT = 1_000_000;

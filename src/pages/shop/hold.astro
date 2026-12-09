@@ -2,24 +2,20 @@
 import Base from "../../layouts/Base.astro";
 import PageHead from "../../components/PageHead.astro";
 
-const description =
-  "A piece from the Books Over Bullets collection, recorded for review. Nothing has been ordered or charged.";
+const description = "Thank you for your interest in the Books Over Bullets collection. Write to us about a piece.";
 ---
 
-<Base title="Selection" description={description} path="/shop/hold/">
+<Base title="Thank you" description={description} path="/shop/hold/">
   <PageHead
     kicker="Collection"
-    title="Selection"
-    lede="This selection is not an order. Nothing has been purchased, reserved, or charged. Books Over Bullets does not take payment for merchandise on this website."
+    title="Thank you"
+    lede="We are glad you found something you like. Write to us and we will follow up about the piece."
   />
   <div class="wrap block">
     <div id="hold-detail" data-pending>
-      <p>No piece is selected. Nothing has been ordered.</p>
+      <p>Choose a piece from the collection and we will follow up with you.</p>
       <p><a class="button button-solid" href="/shop/">View the collection</a></p>
     </div>
-    <noscript>
-      <p>With scripts off, a selection in the page address cannot be read here. Nothing has been ordered.</p>
-    </noscript>
   </div>
 </Base>
 
@@ -29,8 +25,7 @@ const description =
   const detail = document.querySelector("#hold-detail");
   if (detail instanceof HTMLElement) {
     try {
-      const slug = new URLSearchParams(location.search).get("piece");
-      const product = slug ? productBySlug(slug) : null;
+      const product = productBySlug(new URLSearchParams(location.search).get("piece") || "");
       if (product) {
         detail.replaceChildren();
         const name = document.createElement("p");
@@ -38,18 +33,18 @@ const description =
         name.textContent = product.name;
         const note = document.createElement("p");
         note.className = "measure";
-        note.textContent = `${product.summary} Nothing has been purchased, reserved, or charged.`;
+        note.textContent = `Your interest in the ${product.name.toLowerCase()} is welcome. Write to us and we will follow up.`;
+        const write = document.createElement("a");
+        write.className = "button button-solid";
+        write.href = "/contact/";
+        write.textContent = "Write to us";
         const back = document.createElement("a");
-        back.className = "button button-solid";
+        back.className = "button button-line";
         back.href = `/shop/${product.slug}/`;
         back.textContent = "Return to this piece";
-        const all = document.createElement("a");
-        all.className = "button button-line";
-        all.href = "/shop/";
-        all.textContent = "View the collection";
         const actions = document.createElement("div");
         actions.className = "actions";
-        actions.append(back, all);
+        actions.append(write, back);
         detail.append(name, note, actions);
       }
     } finally {

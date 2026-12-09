@@ -13,13 +13,14 @@ const required = [
   "/programs/",
   "/projects/",
   "/notes/",
-  "/notes/a-sentence-not-a-slogan/",
-  "/notes/pride-without-contempt/",
-  "/notes/culture-is-part-of-the-lesson/",
+  "/notes/reading-in-public/",
+  "/notes/pride-that-makes-room/",
+  "/notes/culture-belongs-in-the-lesson/",
   "/get-involved/",
   "/donate/",
   "/donate/summary/",
   "/shop/",
+  "/shop/badge-tee-white/",
   "/shop/badge-tee-ivory/",
   "/shop/badge-tee-black/",
   "/shop/crewneck-black/",
@@ -105,11 +106,26 @@ test("public pages avoid unfinished or borrowed claims", () => {
     /4371/,
     /mailto:/i,
     /payment successful/i,
-    /thank you for your/i,
+    /thank you for your donation/i,
     /order confirmed/i,
     /you(?:'|’)re subscribed/i,
     /add to cart/i,
     /\bin stock\b/i,
+    /nothing has been charged/i,
+    /not been charged/i,
+    /does not collect/i,
+    /card number/i,
+    /not an order/i,
+    /not a receipt/i,
+    /mailing list/i,
+    /does not receive/i,
+    /has not been sent/i,
+    /does not deliver/i,
+    /not been purchased/i,
+    /school badge/i,
+    /this page shows/i,
+    /does not take payment/i,
+    /hold an address/i,
     /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i,
   ];
   for (const file of htmlFiles) {
@@ -128,10 +144,10 @@ test("the shop states no price and the gift review states no charge", () => {
   }
   const summary = readFileSync(routeToFile("/donate/summary/"), "utf8");
   const hold = readFileSync(routeToFile("/shop/hold/"), "utf8");
-  assert.match(summary, /Nothing has been charged/);
-  assert.match(summary, /does not collect card numbers/);
-  assert.match(hold, /Nothing has been purchased, reserved, or charged/);
-  assert.doesNotMatch(summary, /startCheckout/);
+  assert.match(summary, /Write to us/);
+  assert.match(summary, /talk with you/);
+  assert.match(hold, /Write to us/);
+  assert.doesNotMatch(summary, /checkoutUrl/);
 });
 
 test("internal links and images resolve", () => {
@@ -150,7 +166,7 @@ test("internal links and images resolve", () => {
 test("readme documents the processor hook and the license is AGPL", () => {
   const readme = readFileSync(path.join(root, "README.md"), "utf8");
   const license = readFileSync(path.join(root, "LICENSE"), "utf8");
-  assert.match(readme, /startCheckout/);
+  assert.match(readme, /checkoutUrl/);
   assert.match(readme, /PUBLIC_SITE_URL/);
   assert.match(readme, /npm run dev/);
   assert.match(license, /GNU AFFERO GENERAL PUBLIC LICENSE/);

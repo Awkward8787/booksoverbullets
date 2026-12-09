@@ -2,41 +2,41 @@
 import Base from "../layouts/Base.astro";
 import PageHead from "../components/PageHead.astro";
 
-const description =
-  "Compose a note to Books Over Bullets about programs, press, a partnership, or volunteering. The website does not deliver messages.";
+const description = "Write to Books Over Bullets about programs, press, a partnership, or volunteering.";
 ---
 
 <Base title="Contact" description={description} path="/contact/">
   <PageHead
     kicker="Contact"
-    title="Contact"
-    lede="Use this page to compose a note about programs, the press, a partnership, or volunteering. The note is prepared here. The website does not deliver it."
+    title="Write to us"
+    lede="We welcome notes about programs, the press, partnerships, and volunteering. Tell us what you have in mind."
   />
   <div class="wrap block">
     <form id="contact-form" class="fields" data-note-form onsubmit="return false">
       <label>
         Name
-        <input name="name" data-label="Name" type="text" autocomplete="name" required />
+        <input name="name" type="text" autocomplete="name" required />
       </label>
       <label>
         Email
-        <input name="email" data-label="Email" type="email" autocomplete="email" required />
+        <input name="email" type="email" autocomplete="email" required />
       </label>
       <label>
         Topic
-        <select name="topic" data-label="Topic" required>
+        <select name="topic" required>
           <option value="Programs">Programs</option>
           <option value="Press">Press</option>
           <option value="Partnership">Partnership</option>
           <option value="Volunteering">Volunteering</option>
-          <option value="Something else">Something else</option>
+          <option value="Giving">Giving</option>
+          <option value="The collection">The collection</option>
         </select>
       </label>
       <label>
         Note
-        <textarea name="note" data-label="Note" required></textarea>
+        <textarea name="note" required></textarea>
       </label>
-      <button class="button button-solid" type="submit">Prepare this note</button>
+      <button class="button button-solid" type="submit">Send</button>
       <div class="status" data-note-status role="status" aria-live="polite"></div>
     </form>
   </div>

@@ -43,18 +43,22 @@ That regenerates the favicons and `public/og.png` from the PNG. Pillow is requir
 
 ## Gifts
 
-`src/lib/selection.js` exports `processor.startCheckout`. It is `null`. A visitor can choose a designation and an amount. The review page states that nothing has been charged. The site does not collect card numbers and does not link to a payment service.
+`giving.checkoutUrl` in `src/lib/selection.js` is `null`. Visitors choose a designation and an amount, then see a thank-you page with a link to the contact form.
 
-To connect a processor later, set `startCheckout` to a function that accepts the parsed gift (`fundId`, `fundLabel`, `amount`, `named`) and returns a URL. The review page will add a Continue link to that URL. Keep the sentence that nothing has been charged on this website. Do not add card fields to these pages.
+When a processor is ready, set `checkoutUrl` to its URL. The thank-you page will offer a Donate link to that URL and add `fund` and `amount` as query parameters. Do not add card fields to these pages.
 
-Suggested amounts are 25, 50, 100, and 250 dollars, plus a whole-dollar amount from 1 to 1,000,000. There is no price on merchandise.
+Suggested amounts are 25, 50, 100, and 250 dollars, plus a whole-dollar amount from 1 to 1,000,000. Merchandise has no prices.
 
 ## Collection
 
-Pieces live in `PRODUCTS` in `src/lib/selection.js`. They have no price and no stock count. The hold page states that nothing has been ordered. Add a price only when it is a real price.
+Product photos are in `public/shop/`. They composite `public/brand/logo.png` onto blank studio garments in `assets/blanks/`. Regenerate with:
 
-## Notes, newsletter, and contact
+```bash
+python3 scripts/mockups.py
+```
 
-The newsletter form, the volunteer note, and the contact note show the visitor’s entry back on the page. They do not send it anywhere. The sentences on those pages say so.
+Pillow is required. The script does not redraw the seal. Pieces are listed in `PRODUCTS` in `src/lib/selection.js`. Add a price only when it is a real price.
 
-Connecting a mailbox means replacing that behavior in `src/components/Footer.astro` and `src/scripts/note-form.js`, and changing the visible sentences so the site never claims a message was sent when it was not.
+## Newsletter and contact
+
+The public forms thank the visitor and do not describe plumbing. Wiring a real mailbox means replacing the submit behavior in `src/components/Footer.astro` and `src/scripts/note-form.js`.
